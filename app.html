@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perang Maluku - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes blob {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(20px, -20px) scale(1.1); }
+            50% { transform: translate(-20px, 20px) scale(0.9); }
+            75% { transform: translate(20px, 20px) scale(1.05); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.6s ease-out; }
+        .animate-fadeInUp { animation: fadeInUp 0.8s ease-out; }
+        .animate-slideIn { animation: slideIn 0.6s ease-out; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-blob { animation: blob 7s ease-in-out infinite; }
+        
+        /* Hide all pages by default */
+        .page-content { display: none; }
+        .page-content.active { display: block; }
+        
+        /* Active nav style */
+        .nav-link.active {
+            color: #fff;
+            background: linear-gradient(to right, #a855f7, #ec4899);
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white overflow-x-hidden">
+    
+    <!-- Animated Background with Snow -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <!-- Gradasi blur blob asli -->
+    <div id="blob1" class="absolute w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+    <div id="blob2" class="absolute w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob" style="top: 100px; right: 0; animation-delay: 2s;"></div>
+    <div id="blob3" class="absolute w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob" style="bottom: 0; left: 100px; animation-delay: 4s;"></div>
+
+    <!-- Snow Container -->
+    <div id="snow-container" class="absolute inset-0 pointer-events-none"></div>
+</div>
+
+<style>
+/* Blob animation (keep your original) */
+@keyframes blob {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+.animate-blob {
+    animation: blob 20s infinite;
+}
+
+/* Snow animation */
+.snowflake {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 50;
+    animation-name: fall, sway;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+/* Fall down */
+@keyframes fall {
+    0% { transform: translateY(0); opacity: 0.7; }
+    100% { transform: translateY(120vh); opacity: 0; }
+}
+
+/* Horizontal sway */
+@keyframes sway {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(30px); }
+    100% { transform: translateX(0); }
+}
+</style>
+
+<script>
+// Buat salju otomatis
+const snowContainer = document.getElementById('snow-container');
+const numSnowflakes = 100; // banyak salju
+for (let i = 0; i < numSnowflakes; i++) {
+    const snow = document.createElement('div');
+    snow.classList.add('snowflake');
+
+    // Random ukuran
+    const size = Math.random() * 3 + 2; // 2px - 5px
+    snow.style.width = `${size}px`;
+    snow.style.height = `${size}px`;
+
+    // Random posisi horizontal
+    snow.style.left = `${Math.random() * 100}%`;
+
+    // Random durasi jatuh
+    const duration = Math.random() * 15 + 10; // 10s - 25s
+    snow.style.animationDuration = `${duration}s, ${2 + Math.random() * 2}s`; // fall, sway
+
+    // Random delay
+    snow.style.animationDelay = `${Math.random() * 20}s, ${Math.random() * 5}s`;
+
+    snowContainer.appendChild(snow);
+}
+</script>
+
+<!-- Animated Fire Background -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <!-- Fire blobs -->
+    <div id="fire1" class="absolute w-64 h-96 bg-gradient-to-b from-yellow-400 via-orange-500 to-red-600 rounded-full mix-blend-screen filter blur-2xl opacity-60 animate-fire"></div>
+    <div id="fire2" class="absolute w-64 h-96 bg-gradient-to-b from-yellow-300 via-orange-400 to-red-500 rounded-full mix-blend-screen filter blur-3xl opacity-50 animate-fire" style="left: 30%; animation-delay: 2s;"></div>
+    <div id="fire3" class="absolute w-64 h-96 bg-gradient-to-b from-yellow-200 via-orange-300 to-red-400 rounded-full mix-blend-screen filter blur-2xl opacity-40 animate-fire" style="left: 60%; animation-delay: 4s;"></div>
+</div>
+
+<style>
+/* Fire blob animation */
+@keyframes fire {
+    0% {
+        transform: translateY(-150%) scale(0.8) rotate(0deg);
+        opacity: 0.6;
+        filter: blur(20px);
+    }
+    50% {
+        transform: translateY(50%) scale(1) rotate(5deg);
+        opacity: 0.8;
+        filter: blur(25px);
+    }
+    100% {
+        transform: translateY(200%) scale(0.8) rotate(-5deg);
+        opacity: 0;
+        filter: blur(20px);
+    }
+}
+
+.animate-fire {
+    animation: fire 8s linear infinite;
+}
+
+/* Optional: multiple layers for more fire depth */
+</style>
+
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-lg shadow-2xl">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2 cursor-pointer">
+                    <div class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        Kesadu
+                    </div>
+                    <svg class="w-6 h-6 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                    </svg>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-2">
+                    <a href="#" onclick="showPage('beranda')" class="nav-link active px-6 py-2 text-gray-300 hover:text-white transition-all duration-300 rounded-full">
+                        Beranda
+                    </a>
+                    <a href="#" onclick="showPage('tokoh')" class="nav-link px-6 py-2 text-gray-300 hover:text-white transition-all duration-300 rounded-full">
+                        Tokoh
+                    </a>
+                    <a href="#" onclick="showPage('sejarah')" class="nav-link px-6 py-2 text-gray-300 hover:text-white transition-all duration-300 rounded-full">
+                        Sejarah
+                    </a>
+                    <a href="#" onclick="showPage('lokasi bersejarah')" class="nav-link px-6 py-2 text-gray-300 hover:text-white transition-all duration-300 rounded-full">
+                        Lokasi Bersejarah
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="menuBtn" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden bg-slate-900/95 backdrop-blur-lg max-h-0 opacity-0 overflow-hidden transition-all duration-500">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#" onclick="showPage('beranda')" class="block text-gray-300 hover:text-white transition-colors py-2">Beranda</a>
+                <a href="#" onclick="showPage('tokoh')" class="block text-gray-300 hover:text-white transition-colors py-2">Tokoh</a>
+                <a href="#" onclick="showPage('sejarah')" class="block text-gray-300 hover:text-white transition-colors py-2">Sejarah</a>
+                <a href="#" onclick="showPage('artefak')" class="block text-gray-300 hover:text-white transition-colors py-2">Lokasi Bersejarah</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative pt-24 min-h-screen">
+        
+        <!-- HALAMAN BERANDA -->
+        <div id="beranda" class="page-content active">
+            <section class="py-12 px-6">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div class="space-y-8 animate-fadeIn">
+                            <div class="inline-block px-4 py-2 bg-purple-500/20 rounded-full border border-purple-500/30 backdrop-blur-sm">
+                                <span class="text-sm text-purple-300">✨Kelompok II Sejarah XI-3 </span>
+                            </div>
+                            
+                            <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                                <span class="bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
+                                    Perang
+                                </span>
+                                <br>
+                                <span class="text-white">Maluku</span>
+                                <br>
+                                <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                                    (Pattimura)
+                                </span>
+                            </h1>
+
+                            <p class="text-xl text-gray-300 leading-relaxed">
+                                Perang Maluku pada awal abad ke-19 merupakan perlawanan rakyat Maluku terhadap penjajahan Belanda yang memaksakan monopoli perdagangan rempah-rempah dan sistem kerja paksa. Thomas Matulessy, yang dikenal sebagai Pattimura, memimpin pemberontakan rakyat di Pulau Saparua pada 1817, berhasil merebut benteng Belanda namun akhirnya ditangkap dan dieksekusi pada 16 Desember 1817. Pattimura menjadi simbol keberanian dan perjuangan rakyat Maluku melawan penjajahan, dan hari kematiannya diperingati sebagai Hari Pattimura.
+
+                            </p>
+
+                            <div class="flex flex-wrap gap-4">
+                                <button onclick="showPage('tokoh')" class="px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full font-semibold hover:shadow-2xl hover:shadow-purple-500/50 transform hover:scale-105 transition-all duration-300">
+                                    Jelajahi Masa Lalu
+                                </button
+                                </button>
+                            </div>
+
+                            <!-- Stats -->
+                            <div class="grid grid-cols-3 gap-6 pt-8">
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">5+</div>
+                                    <div class="text-sm text-gray-400">Tokoh</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">200+</div>
+                                    <div class="text-sm text-gray-400">Artefak</div>
+                                </div>
+                                <div class="text-center">
+                                    <div id="visitorCount" class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">0</div>
+                                    <div class="text-sm text-gray-400">Pengunjung</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hero Image -->
+                        <div class="relative animate-fadeInUp">
+                            <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                                <div class="image-container relative overflow-hidden w-full h-[500px]">
+    <img src="https://www.harapanrakyat.com/wp-content/uploads/2021/01/Sejarah-Perang-Pattimura.jpg" 
+         alt="Borobudur" 
+         class="w-full h-full object-cover transition-transform duration-1000 ease-out transform image-animate">
+</div>
+
+<style>
+/* Animasi gerakan lembut gambar */
+@keyframes floatImage {
+    0% { transform: translate(0px, 0px) scale(1); }
+    25% { transform: translate(10px, -10px) scale(1.02); }
+    50% { transform: translate(0px, 10px) scale(1); }
+    75% { transform: translate(-10px, -5px) scale(1.01); }
+    100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.image-animate {
+    animation: floatImage 10s ease-in-out infinite;
+    will-change: transform;
+    cursor: pointer;
+}
+
+/* Hover effect: bergerak sesuai cursor */
+.image-container:hover .image-animate {
+    transition: transform 0.2s ease-out;
+}
+
+.image-container:hover {
+    perspective: 1000px;
+}
+
+.image-container:hover .image-animate {
+    transform: rotateY(var(--rotateY, 0deg)) rotateX(var(--rotateX, 0deg)) scale(1.05);
+}
+
+/* Optional: tambahkan efek mengikuti cursor */
+.image-container {
+    perspective: 1000px;
+}
+
+.image-container:hover .image-animate {
+    transition: transform 0.1s ease-out;
+}
+</style>
+
+<script>
+// Parallax saat hover
+const container = document.querySelector('.image-container');
+const img = container.querySelector('img');
+
+container.addEventListener('mousemove', (e) => {
+    const rect = container.getBoundingClientRect();
+    const x = e.clientX - rect.left; // posisi cursor X
+    const y = e.clientY - rect.top;  // posisi cursor Y
+    const rotateY = ((x / rect.width) - 0.5) * 20; // rotasi max ±10deg
+    const rotateX = ((y / rect.height) - 0.5) * -20;
+    img.style.setProperty('--rotateY', rotateY + 'deg');
+    img.style.setProperty('--rotateX', rotateX + 'deg');
+});
+
+container.addEventListener('mouseleave', () => {
+    img.style.setProperty('--rotateY', '0deg');
+    img.style.setProperty('--rotateX', '0deg');
+});
+</script>
+
+                                
+                                
+                                <!-- Floating Card -->
+                                    <div class="h-12 flex items-end space-x-1">
+                                        <div class="flex-1 bg-gradient-to-t from-purple-500 to-pink-500 rounded-t" style="height: 40%;"></div>
+                                        <div class="flex-1 bg-gradient-to-t from-purple-500 to-pink-500 rounded-t" style="height: 65%;"></div>
+                                        <div class="flex-1 bg-gradient-to-t from-purple-500 to-pink-500 rounded-t" style="height: 45%;"></div>
+                                        <div class="flex-1 bg-gradient-to-t from-purple-500 to-pink-500 rounded-t" style="height: 80%;"></div>
+                                        <div class="flex-1 bg-gradient-to-t from-purple-500 to-pink-500 rounded-t" style="height: 60%;"></div>
+                                        <div class="flex-1 bg-gradient-to-t from-purple-500 to-pink-500 rounded-t" style="height: 95%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Features Cards -->
+                    <div class="grid md:grid-cols-3 gap-8 mt-20">
+                        <div onclick="showPage('tokoh')" class="group cursor-pointer bg-white/5 backdrop-blur-xl rounded-3xl p-8 border border-white/10 hover:border-purple-400 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+                            <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Tokoh Pahlawan</h3>
+                            <p class="text-gray-400 mb-4">Kenali pahlawan nasional dan perjuangan mereka</p>
+                            <span class="text-purple-400 font-semibold">Lihat Tokoh →</span>
+                        </div>
+
+                        <div onclick="showPage('sejarah')" class="group cursor-pointer bg-white/5 backdrop-blur-xl rounded-3xl p-8 border border-white/10 hover:border-cyan-400 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Timeline Sejarah</h3>
+                            <p class="text-gray-400 mb-4">Jelajahi peristiwa penting Indonesia</p>
+                            <span class="text-cyan-400 font-semibold">Lihat Timeline →</span>
+                        </div>
+
+                        <div onclick="showPage('artefak')" class="group cursor-pointer bg-white/5 backdrop-blur-xl rounded-3xl p-8 border border-white/10 hover:border-amber-400 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+                            <div class="w-16 h-16 bg-gradient-to-br from-amber-400 to-orange-400 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Koleksi Artefak</h3>
+                            <p class="text-gray-400 mb-4">Temukan warisan budaya Nusantara</p>
+                            <span class="text-amber-400 font-semibold">Lihat Artefak →</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- HALAMAN TOKOH -->
+<div id="tokoh" class="page-content">
+    <section class="py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 animate-fadeIn">
+                <h1 class="text-5xl font-bold mb-4">
+                    <span class="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        Tokoh Perang Maluku
+                    </span>
+                </h1>
+                <p class="text-xl text-gray-400">Klik salah satu tokoh untuk melihat informasi lengkap</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Tokoh 1 -->
+                <div class="tokoh-card bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-purple-500/30 hover:border-purple-400 transition-all duration-500 hover:shadow-2xl animate-slideIn" onclick="toggleDetail(this)">
+                    <div class="flex items-start gap-6">
+                        <div class="tokoh-image w-24 h-24 rounded-2xl overflow-hidden border-2 border-purple-400 flex-shrink-0">
+                            <img src="https://static.wixstatic.com/media/61a794_fe98f4ec8c9548d49799c87fb23fccda~mv2.jpg/v1/fill/w_824,h_494,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/61a794_fe98f4ec8c9548d49799c87fb23fccda~mv2.jpg" alt="Pattimura" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-purple-400 mb-2">Thomas Matulessy (Pattimura)</h3>
+                            <p class="text-purple-300 mb-2">Pemimpin Perlawanan Maluku</p>
+                            <p class="text-gray-400 text-sm leading-relaxed">Pattimura adalah pemimpin utama Perang Maluku tahun 1817 yang memimpin rakyat Saparua menentang Belanda, termasuk penyerangan besar terhadap Benteng Duurstede sebelum akhirnya ditangkap dan dihukum oleh pemerintah kolonial.</p>
+                            <p class="text-purple-300 italic mt-3 text-sm">"Merdeka atau mati!"</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Widget Informasi Tambahan -->
+                    <div class="tokoh-detail mt-6 pt-6 border-t border-purple-500/30">
+                        <h4 class="text-lg font-bold text-purple-300 mb-4 flex items-center gap-2">
+                            <span>📖</span> Informasi Lengkap
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-purple-500/10 p-3 rounded-lg">
+                                <p class="text-purple-400 font-semibold mb-1">Nama Asli</p>
+                                <p class="text-gray-300">Thomas Matulessy</p>
+                            </div>
+                            <div class="bg-purple-500/10 p-3 rounded-lg">
+                                <p class="text-purple-400 font-semibold mb-1">Lahir</p>
+                                <p class="text-gray-300">8 Juni 1783 di Haria, Saparua, Maluku</p>
+                            </div>
+                            <div class="bg-purple-500/10 p-3 rounded-lg">
+                                <p class="text-purple-400 font-semibold mb-1">Wafat</p>
+                                <p class="text-gray-300">16 Desember 1817 (usia 34) - Dieksekusi oleh Belanda</p>
+                            </div>
+                            <div class="bg-purple-500/10 p-3 rounded-lg">
+                                <p class="text-purple-400 font-semibold mb-1">Peran Penting</p>
+                                <p class="text-gray-300">Memimpin Perang Pattimura, merebut Benteng Duurstede dari tangan Belanda pada 16 Mei 1817</p>
+                            </div>
+                            <div class="bg-purple-500/10 p-3 rounded-lg">
+                                <p class="text-purple-400 font-semibold mb-1">Legacy</p>
+                                <p class="text-gray-300">Dianugerahi gelar Pahlawan Nasional Indonesia pada tahun 1973. Namanya diabadikan dalam nama Bandara Pattimura di Ambon.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tokoh 2 -->
+                <div class="tokoh-card bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-pink-500/30 hover:border-pink-400 transition-all duration-500 hover:shadow-2xl animate-slideIn" style="animation-delay: 0.1s;" onclick="toggleDetail(this)">
+                    <div class="flex items-start gap-6">
+                        <div class="tokoh-image w-24 h-24 rounded-2xl overflow-hidden border-2 border-pink-400 flex-shrink-0">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Martha_Christina_Tiahahu.jpg" alt="Christina Martha Tiahahu" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-pink-400 mb-2">Martha Christina Tiahahu</h3>
+                            <p class="text-pink-300 mb-2">Pejuang Wanita Maluku</p>
+                            <p class="text-gray-400 text-sm leading-relaxed">Pejuang wanita muda yang ikut berperang melawan Belanda bersama Pattimura.</p>
+                            <p class="text-pink-300 italic mt-3 text-sm">"Aku rela mati demi tanah airku."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tokoh-detail mt-6 pt-6 border-t border-pink-500/30">
+                        <h4 class="text-lg font-bold text-pink-300 mb-4 flex items-center gap-2">
+                            <span>📖</span> Informasi Lengkap
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-pink-500/10 p-3 rounded-lg">
+                                <p class="text-pink-400 font-semibold mb-1">Lahir</p>
+                                <p class="text-gray-300">4 Januari 1800 di Abubu, Saparua</p>
+                            </div>
+                            <div class="bg-pink-500/10 p-3 rounded-lg">
+                                <p class="text-pink-400 font-semibold mb-1">Wafat</p>
+                                <p class="text-gray-300">2 Januari 1818 (usia 17 tahun)</p>
+                            </div>
+                            <div class="bg-pink-500/10 p-3 rounded-lg">
+                                <p class="text-pink-400 font-semibold mb-1">Keluarga</p>
+                                <p class="text-gray-300">Putri dari Kapitan Paulus Tiahahu, pemimpin perlawanan di Saparua</p>
+                            </div>
+                            <div class="bg-pink-500/10 p-3 rounded-lg">
+                                <p class="text-pink-400 font-semibold mb-1">Peran Penting</p>
+                                <p class="text-gray-300">Ikut bertempur bersama ayahnya melawan Belanda meski masih berusia sangat muda. Menolak makanan saat ditangkap Belanda hingga wafat.</p>
+                            </div>
+                            <div class="bg-pink-500/10 p-3 rounded-lg">
+                                <p class="text-pink-400 font-semibold mb-1">Legacy</p>
+                                <p class="text-gray-300">Dianugerahi gelar Pahlawan Nasional pada 1969. Simbol keberanian perempuan Indonesia.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tokoh 3 -->
+                <div class="tokoh-card bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-green-500/30 hover:border-green-400 transition-all duration-500 hover:shadow-2xl animate-slideIn" style="animation-delay: 0.2s;" onclick="toggleDetail(this)">
+                    <div class="flex items-start gap-6">
+                        <div class="tokoh-image w-24 h-24 rounded-2xl overflow-hidden border-2 border-green-400 flex-shrink-0">
+                            <img src="https://assets.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/2022/01/28/1375044843.jpg" alt="Said Perintah" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-green-400 mb-2">Antoni Rebouw (Antoni Rebhok)</h3>
+                            <p class="text-green-300 mb-2">Komandan Lokal Saparua</p>
+                            <p class="text-gray-400 text-sm leading-relaxed">Antoni Rebhok adalah salah satu pemimpin pasukan rakyat di Saparua yang mendukung perjuangan Pattimura dalam pertempuran melawan Belanda.</p>
+                            <p class="text-green-300 italic mt-3 text-sm">"Tanah ini harus kita pertahankan, apa pun harganya."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tokoh-detail mt-6 pt-6 border-t border-green-500/30">
+                        <h4 class="text-lg font-bold text-green-300 mb-4 flex items-center gap-2">
+                            <span>📖</span> Informasi Lengkap
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-green-500/10 p-3 rounded-lg">
+                                <p class="text-green-400 font-semibold mb-1">Asal</p>
+                                <p class="text-gray-300">Saparua, Maluku</p>
+                            </div>
+                            <div class="bg-green-500/10 p-3 rounded-lg">
+                                <p class="text-green-400 font-semibold mb-1">Kontribusi</p>
+                                <p class="text-gray-300">Memimpin pasukan lokal dalam serangan awal terhadap kekuatan Belanda. Membantu penyusunan strategi pertahanan rakyat serta mengoordinasikan kelompok-kelompok pejuang dari beberapa negeri di Saparua.</p>
+                            </div>
+                            <div class="bg-green-500/10 p-3 rounded-lg">
+                                <p class="text-green-400 font-semibold mb-1">Legacy</p>
+                                <p class="text-gray-300">Dikenang sebagai komandan rakyat yang berperan besar dalam penguatan pasukan Maluku, meski tidak banyak dokumentasi resmi mengenainya.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tokoh 4 -->
+                <div class="tokoh-card bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-amber-500/30 hover:border-amber-400 transition-all duration-500 hover:shadow-2xl animate-slideIn" style="animation-delay: 0.3s;" onclick="toggleDetail(this)">
+                    <div class="flex items-start gap-6">
+                        <div class="tokoh-image w-24 h-24 rounded-2xl overflow-hidden border-2 border-amber-400 flex-shrink-0">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmW15pe0jQr9ghkcPpneIDO_Rn7PheO2bzsg&s" alt="Paulus Tiahahu" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-amber-400 mb-2">Paulus Tiahahu</h3>
+                            <p class="text-amber-300 mb-2">Pemimpin Perlawanan • Ayah Martha Tiahahu</p>
+                            <p class="text-gray-400 text-sm leading-relaxed">Pemimpin perlawanan di Saparua dan ayah dari Christina Martha Tiahahu.</p>
+                            <p class="text-amber-300 italic mt-3 text-sm">"Tanah air adalah harga mati."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tokoh-detail mt-6 pt-6 border-t border-amber-500/30">
+                        <h4 class="text-lg font-bold text-amber-300 mb-4 flex items-center gap-2">
+                            <span>📖</span> Informasi Lengkap
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-amber-500/10 p-3 rounded-lg">
+                                <p class="text-amber-400 font-semibold mb-1">Jabatan</p>
+                                <p class="text-gray-300">Kapitan (pemimpin desa) di Abubu, Saparua</p>
+                            </div>
+                            <div class="bg-amber-500/10 p-3 rounded-lg">
+                                <p class="text-amber-400 font-semibold mb-1">Peran</p>
+                                <p class="text-gray-300">Memimpin perlawanan rakyat Saparua bersama putrinya Martha Christina melawan penindasan Belanda</p>
+                            </div>
+                            <div class="bg-amber-500/10 p-3 rounded-lg">
+                                <p class="text-amber-400 font-semibold mb-1">Wafat</p>
+                                <p class="text-gray-300">1817, tertangkap dan dieksekusi oleh Belanda</p>
+                            </div>
+                            <div class="bg-amber-500/10 p-3 rounded-lg">
+                                <p class="text-amber-400 font-semibold mb-1">Legacy</p>
+                                <p class="text-gray-300">Keluarga pejuang yang menginspirasi perlawanan rakyat Maluku, ayah dan anak berjuang hingga titik darah penghabisan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tokoh 5 -->
+                <div class="tokoh-card bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-blue-500/30 hover:border-blue-400 transition-all duration-500 hover:shadow-2xl animate-slideIn" style="animation-delay: 0.4s;" onclick="toggleDetail(this)">
+                    <div class="flex items-start gap-6">
+                        <div class="tokoh-image w-24 h-24 rounded-2xl overflow-hidden border-2 border-blue-400 flex-shrink-0">
+                            <img src="https://iili.io/fCX9X6u.jpg" alt="Philip Latumahina" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-blue-400 mb-2">Philip Latumahina</h3>
+                            <p class="text-blue-300 mb-2">Pejuang Maluku</p>
+                            <p class="text-gray-400 text-sm leading-relaxed">Tokoh perlawanan yang mendukung Pattimura dalam memimpin rakyat Maluku.</p>
+                            <p class="text-blue-300 italic mt-3 text-sm">"Kemerdekaan adalah hak setiap bangsa!"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tokoh-detail mt-6 pt-6 border-t border-blue-500/30">
+                        <h4 class="text-lg font-bold text-blue-300 mb-4 flex items-center gap-2">
+                            <span>📖</span> Informasi Lengkap
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-blue-500/10 p-3 rounded-lg">
+                                <p class="text-blue-400 font-semibold mb-1">Asal</p>
+                                <p class="text-gray-300">Maluku</p>
+                            </div>
+                            <div class="bg-blue-500/10 p-3 rounded-lg">
+                                <p class="text-blue-400 font-semibold mb-1">Peran</p>
+                                <p class="text-gray-300">Salah satu pemimpin dalam perlawanan Maluku 1817</p>
+                            </div>
+                            <div class="bg-blue-500/10 p-3 rounded-lg">
+                                <p class="text-blue-400 font-semibold mb-1">Kontribusi</p>
+                                <p class="text-gray-300">Membantu mengorganisir perlawanan rakyat dan serangan terhadap kekuatan Belanda</p>
+                            </div>
+                            <div class="bg-blue-500/10 p-3 rounded-lg">
+                                <p class="text-blue-400 font-semibold mb-1">Legacy</p>
+                                <p class="text-gray-300">Namanya diabadikan sebagai salah satu pahlawan perlawanan Maluku</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tokoh 6 -->
+                <div class="tokoh-card bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-red-500/30 hover:border-red-400 transition-all duration-500 hover:shadow-2xl animate-slideIn" style="animation-delay: 0.5s;" onclick="toggleDetail(this)">
+                    <div class="flex items-start gap-6">
+                        <div class="tokoh-image w-24 h-24 rounded-2xl overflow-hidden border-2 border-red-400 flex-shrink-0">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVbBCZ9SjgvlWrMzpaUYYccqazms-NkKsroQ&s" alt="Sayyid Perintah" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-red-400 mb-2">Sayyid Perintah</h3>
+                            <p class="text-red-300 mb-2">Pejuang Maluku — Komandan dan Pemimpin Perlawanan</p>
+                            <p class="text-gray-400 text-sm leading-relaxed">Sayyid Perintah adalah salah satu tokoh pejuang dari Maluku yang turut bangkit bersama rakyat Saparua dan sekitarnya saat meletusnya perlawanan pada tahun 1817 di bawah kepemimpinan Pattimura.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tokoh-detail mt-6 pt-6 border-t border-red-500/30">
+                        <h4 class="text-lg font-bold text-red-300 mb-4 flex items-center gap-2">
+                            <span>📖</span> Informasi Lengkap
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-red-500/10 p-3 rounded-lg">
+                                <p class="text-red-400 font-semibold mb-1">Asal/Status</p>
+                                <p class="text-gray-300">Sebagai pemimpin lokal / komandan pasukan rakyat di Saparua selama Perang Pattimura.</p>
+                            </div>
+                            <div class="bg-red-500/10 p-3 rounded-lg">
+                                <p class="text-red-400 font-semibold mb-1">Peran Penting</p>
+                                <p class="text-gray-300">Ia termasuk tokoh yang memimpin pasukan rakyat Maluku dalam serangan terhadap kekuatan Belanda serta membantu koordinasi perlawanan di garis depan bersama kapitan-kapitan lain. </p>
+                            </div>
+                            <div class="bg-red-500/10 p-3 rounded-lg">
+                                <p class="text-red-400 font-semibold mb-1">Akhir Hidup</p>
+                                <p class="text-gray-300">Setelah penangkapan terhadap para pemimpin perlawanan, Said Perintah dihukum gantung bersama Pattimura dan komandan lain di depan benteng Victoria, Ambon pada 16 Desember 1817.</p>
+                            </div>
+                            <div class="bg-red-500/10 p-3 rounded-lg">
+                                <p class="text-red-400 font-semibold mb-1">Legacy</p>
+                                <p class="text-gray-300">Meski dokumentasinya tak selalu lengkap, Said Perintah dikenang sebagai bagian dari barisan pejuang rakyat Maluku yang berani melawan penjajahan dan memberikan nyawa mereka demi kemerdekaan tanah air.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+    .tokoh-card {
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .tokoh-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+        transform: rotate(45deg);
+        transition: all 0.6s ease;
+        opacity: 0;
+    }
+
+    .tokoh-card:hover::before {
+        left: 100%;
+        opacity: 1;
+    }
+
+    .tokoh-image {
+        transition: all 0.5s ease;
+    }
+
+    .tokoh-card:hover .tokoh-image {
+        transform: scale(1.1);
+        box-shadow: 0 0 30px rgba(147, 51, 234, 0.6);
+    }
+
+    .tokoh-card:hover .tokoh-image img {
+        transform: scale(1.15) rotate(3deg);
+    }
+
+    .tokoh-image img {
+        transition: transform 0.5s ease;
+    }
+
+    .tokoh-detail {
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        transform: translateY(-20px);
+    }
+
+    .tokoh-card.active .tokoh-detail {
+        opacity: 1;
+        max-height: 3000px;
+        transform: translateY(0);
+    }
+
+    .tokoh-card.active {
+        transform: scale(1.02);
+        box-shadow: 0 25px 60px rgba(147, 51, 234, 0.5);
+    }
+
+    @keyframes pulseGlow {
+        0%, 100% {
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
+        }
+        50% {
+            box-shadow: 0 0 45px rgba(147, 51, 234, 0.9);
+        }
+    }
+
+    .tokoh-card.active .tokoh-image {
+        animation: pulseGlow 2s infinite;
+    }
+</style>
+
+<script>
+    function toggleDetail(card) {
+        const isActive = card.classList.contains('active');
+        
+        // Tutup semua card lain
+        document.querySelectorAll('.tokoh-card').forEach(c => {
+            if (c !== card) {
+                c.classList.remove('active');
+            }
+        });
+        
+        // Toggle card yang diklik
+        if (isActive) {
+            card.classList.remove('active');
+        } else {
+            card.classList.add('active');
+            
+            // Scroll smooth ke card yang aktif
+            setTimeout(() => {
+                card.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'nearest' 
+                });
+            }, 300);
+        }
+    }
+</script>
+
+<!-- Modal Overlay -->
+<div id="tokohModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    <div class="bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-purple-500/30 max-w-2xl w-full relative scale-75 transition-transform duration-300">
+        <button id="closeModal" class="absolute top-4 right-4 text-white text-2xl font-bold">&times;</button>
+        <div id="modalContent" class="flex flex-col items-center gap-4">
+            <!-- Konten tokoh akan disalin ke sini -->
+        </div>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById('tokohModal');
+const modalContent = document.getElementById('modalContent');
+const closeModal = document.getElementById('closeModal');
+
+// Fungsi untuk membuka modal
+function toggleDetail(card) {
+    const clone = card.cloneNode(true); // duplikat card
+    clone.classList.add('active');
+    modalContent.innerHTML = '';
+    modalContent.appendChild(clone);
+
+    // Tampilkan modal
+    modal.classList.remove('opacity-0','pointer-events-none');
+    setTimeout(()=> {
+        modal.firstElementChild.style.transform = 'scale(1)';
+    }, 10);
+}
+
+// Tutup modal
+closeModal.addEventListener('click', () => {
+    modal.firstElementChild.style.transform = 'scale(0.75)';
+    setTimeout(() => {
+        modal.classList.add('opacity-0','pointer-events-none');
+        modalContent.innerHTML = '';
+    }, 300);
+});
+
+// Tutup modal jika klik di luar konten
+modal.addEventListener('click', (e) => {
+    if(e.target === modal){
+        closeModal.click();
+    }
+});
+</script>
+
+<style>
+#tokohModal > div {
+    transform: scale(0.75);
+}
+#tokohModal:not(.opacity-0) > div {
+    transform: scale(1);
+}
+#tokohModal > div {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+</style>
+
+<style>
+/* Animasi kotak bergerak sendiri sebelum diklik */
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-5px) rotate(-1deg); }
+    50% { transform: translateY(3px) rotate(1deg); }
+    75% { transform: translateY(-2px) rotate(-0.5deg); }
+}
+
+.tokoh-card {
+    animation: floatCard 3s ease-in-out infinite;
+}
+
+/* Optional: delay berbeda untuk tiap card supaya tidak bergerak serempak */
+.tokoh-card:nth-child(1) { animation-delay: 0s; }
+.tokoh-card:nth-child(2) { animation-delay: 0.3s; }
+.tokoh-card:nth-child(3) { animation-delay: 0.6s; }
+.tokoh-card:nth-child(4) { animation-delay: 0.9s; }
+.tokoh-card:nth-child(5) { animation-delay: 1.2s; }
+.tokoh-card:nth-child(6) { animation-delay: 1.5s; }
+</style>
+
+<style>
+/* Animasi gradasi bergerak untuk background tokoh */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.tokoh-card {
+    /* Gradient dasar jika belum ada */
+    background: linear-gradient(135deg, rgba(147,51,234,0.2), rgba(236,72,153,0.2));
+    background-size: 400% 400%;
+    animation: floatCard 3s ease-in-out infinite, gradientShift 8s ease infinite;
+}
+</style>
+
+<style>
+/* Background utama bergerak gradasi */
+@keyframes backgroundGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body {
+    background: linear-gradient(270deg, #7F00FF, #E100FF, #FF007F, #00CFFF);
+    background-size: 800% 800%;
+    animation: backgroundGradient 20s ease infinite;
+}
+</style>
+
+<style>
+/* Background utama lebih timbul dan hidup */
+@keyframes dynamicBackground {
+    0% {
+        background-position: 0% 50%;
+        filter: brightness(1) saturate(1);
+    }
+    25% {
+        background-position: 50% 100%;
+        filter: brightness(1.1) saturate(1.2);
+    }
+    50% {
+        background-position: 100% 50%;
+        filter: brightness(1.05) saturate(1.1);
+    }
+    75% {
+        background-position: 50% 0%;
+        filter: brightness(1.1) saturate(1.3);
+    }
+    100% {
+        background-position: 0% 50%;
+        filter: brightness(1) saturate(1);
+    }
+}
+
+body {
+    background: linear-gradient(135deg, #7F00FF, #E100FF, #FF007F, #00CFFF, #7FFF00, #FFD700);
+    background-size: 800% 800%;
+    animation: dynamicBackground 25s ease-in-out infinite;
+    transition: background 1s ease;
+}
+</style>
+
+<style>
+/* Background utama bergerak gradasi sederhana */
+@keyframes movingGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body {
+    background: linear-gradient(270deg, #7F00FF, #E100FF, #FF007F, #00CFFF, #7FFF00, #FFD700);
+    background-size: 1200% 1200%; /* bikin pergerakan gradasi lebih halus */
+    animation: movingGradient 30s linear infinite;
+}
+</style>
+
+
+        <!-- HALAMAN SEJARAH -->
+        <div id="sejarah" class="page-content">
+            <section class="py-12 px-6">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-12 animate-fadeIn">
+                        <h1 class="text-5xl font-bold mb-4">
+                            <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                                Timeline Perang Maluku
+                            </span>
+                        </h1>
+                        <p class="text-xl text-gray-400">Perjalanan bangsa dari masa ke masa</p>
+                    </div>
+
+                    <div class="relative">
+                        <!-- Timeline Line -->
+                        <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-purple-500 via-blue-500 to-cyan-500"></div>
+
+                        <!-- Timeline Items -->
+                        <div class="space-y-12">
+                            <!-- Event 1 -->
+                            <div class="relative animate-slideIn">
+                                <div class="flex items-center justify-end md:justify-start">
+                                    <div class="w-full md:w-5/12 bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-purple-500/30 hover:border-purple-400 transition-all duration-500 hover:shadow-2xl">
+                                        <div class="flex items-center gap-3 mb-3">
+                                            <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-2xl">
+                                                ⚓
+                                            </div>
+                                            <div>
+                                                <h3 class="text-xl font-bold text-purple-400">Belanda Kembali ke Maluku</h3>
+                                                <p class="text-sm text-gray-400">25 Maret 1817</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-300 leading-relaxed">Pemerintahan Inggris berakhir, Maluku diserahkan kembali ke Belanda. Kebijakan kolonial mulai diberlakukan lagi dan memicu kemarahan rakyat.</p>
+                                    </div>
+                                </div>
+                                <div class="absolute left-1/2 top-6 transform -translate-x-1/2 w-4 h-4 bg-purple-500 rounded-full border-4 border-slate-900"></div>
+                            </div>
+
+                            <!-- Event 2 -->
+                            <div class="relative animate-slideIn" style="animation-delay: 0.1s;">
+                                <div class="flex items-center justify-start md:justify-end">
+                                    <div class="w-full md:w-5/12 bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-blue-500/30 hover:border-blue-400 transition-all duration-500 hover:shadow-2xl">
+                                        <div class="flex items-center gap-3 mb-3">
+                                            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center text-2xl">
+                                                🌲
+                                            </div>
+                                            <div>
+                                                <h3 class="text-xl font-bold text-blue-400">Rapat Rahasia di Hutan Kayu Putih</h3>
+                                                <p class="text-sm text-gray-400">14 Mei 1817</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-300 leading-relaxed">Tokoh-tokoh rakyat Maluku berkumpul dan memilih Thomas Matulessy sebagai pemimpin perang dengan gelar Kapitan Pattimura.</p>
+                                    </div>
+                                </div>
+                                <div class="absolute left-1/2 top-6 transform -translate-x-1/2 w-4 h-4 bg-blue-500 rounded-full border-4 border-slate-900"></div>
+                            </div>
+
+                            <!-- Event 3 -->
+                            <div class="relative animate-slideIn" style="animation-delay: 0.2s;">
+                                <div class="flex items-center justify-end md:justify-start">
+                                    <div class="w-full md:w-5/12 bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-red-500/30 hover:border-red-400 transition-all duration-500 hover:shadow-2xl">
+                                        <div class="flex items-center gap-3 mb-3">
+                                            <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-orange-500 rounded-xl flex items-center justify-center text-2xl">
+                                                ⚔️
+                                            </div>
+                                            <div>
+                                                <h3 class="text-xl font-bold text-red-400">Penyerbuan Benteng Duurstede</h3>
+                                                <p class="text-sm text-gray-400">15–16 Mei 1817</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-300 leading-relaxed">Pasukan Pattimura menyerang dan berhasil merebut Benteng Duurstede di Saparua. Residen Belanda tewas. Ini titik awal pecahnya perang secara besar.</p>
+                                    </div>
+                                </div>
+                                <div class="absolute left-1/2 top-6 transform -translate-x-1/2 w-4 h-4 bg-red-500 rounded-full border-4 border-slate-900"></div>
+                            </div>
+
+                            <!-- Event 4 -->
+                            <div class="relative animate-slideIn" style="animation-delay: 0.3s;">
+                                <div class="flex items-center justify-start md:justify-end">
+                                    <div class="w-full md:w-5/12 bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-amber-500/30 hover:border-amber-400 transition-all duration-500 hover:shadow-2xl">
+                                        <div class="flex items-center gap-3 mb-3">
+                                            <div class="w-12 h-12 bg-gradient-to-br from-amber-500 to-yellow-500 rounded-xl flex items-center justify-center text-2xl">
+                                                ❌
+                                            </div>
+                                            <div>
+                                                <h3 class="text-xl font-bold text-amber-400">Serangan Balasan Belanda Gagal</h3>
+                                                <p class="text-sm text-gray-400">20 Mei 1817</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-300 leading-relaxed">Pasukan Belanda mencoba merebut kembali benteng, tetapi berhasil dipukul mundur oleh pasukan rakyat.</p>
+                                    </div>
+                                </div>
+                                <div class="absolute left-1/2 top-6 transform -translate-x-1/2 w-4 h-4 bg-amber-500 rounded-full border-4 border-slate-900"></div>
+                            </div>
+
+                            <!-- Event 5 -->
+                            <div class="relative animate-slideIn" style="animation-delay: 0.4s;">
+                                <div class="flex items-center justify-end md:justify-start">
+                                    <div class="w-full md:w-5/12 bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-green-500/30 hover:border-green-400 transition-all duration-500 hover:shadow-2xl">
+                                        <div class="flex items-center gap-3 mb-3">
+                                            <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center text-2xl">
+                                                🌊
+                                            </div>
+                                            <div>
+                                                <h3 class="text-xl font-bold text-green-400">Perlawanan Meluas ke Pulau-Pulau Lain</h3>
+                                                <p class="text-sm text-gray-400">Mei–Juli 1817</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-300 leading-relaxed">Semangat perlawanan meluas ke Seram, Haruku, Hitu, dan daerah sekitar. Rakyat berusaha mempertahankan kemenangan awal.</p>
+                                    </div>
+                                </div>
+                                <div class="absolute left-1/2 top-6 transform -translate-x-1/2 w-4 h-4 bg-green-500 rounded-full border-4 border-slate-900"></div>
+                            </div>
+
+                            <!-- Event 6 -->
+                            <div class="relative animate-slideIn" style="animation-delay: 0.5s;">
+                                <div class="flex items-center justify-start md:justify-end">
+                                    <div class="w-full md:w-5/12 bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-red-500/30 hover:border-red-400 transition-all duration-500 hover:shadow-2xl">
+                                        <div class="flex items-center gap-3 mb-3">
+                                            <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-pink-500 rounded-xl flex items-center justify-center text-2xl">
+                                                💂‍♂️
+                                            </div>
+                                            <div>
+                                                <h3 class="text-xl font-bold text-red-400">Operasi Militer Besar Belanda</h3>
+                                                <p class="text-sm text-gray-400">Juli 1817</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-300 leading-relaxed">Belanda mengirim pasukan besar, merencanakan operasi darat dan laut untuk merebut kembali wilayah Maluku.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Event 7 -->
+                            <div class="relative animate-slideIn" style="animation-delay: 0.4s;">
+                                <div class="flex items-center justify-end md:justify-start">
+                                    <div class="w-full md:w-5/12 bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-green-500/30 hover:border-green-400 transition-all duration-500 hover:shadow-2xl">
+                                        <div class="flex items-center gap-3 mb-3">
+                                            <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-emerald-500 rounded-xl flex items-center justify-center text-2xl">
+                                                🔁
+                                            </div>
+                                            <div>
+                                                <h3 class="text-xl font-bold text-purple-400">Benteng Duurstede Direbut Kembali</h3>
+                                                <p class="text-sm text-gray-400">Agustus 1817</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-300 leading-relaxed">Belanda berhasil mengambil alih kembali benteng Duurstede dan mulai menekan pergerakan pasukan Pattimura.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Event 8 -->
+                            <div class="relative animate-slideIn" style="animation-delay: 0.5s;">
+                                <div class="flex items-center justify-start md:justify-end">
+                                    <div class="w-full md:w-5/12 bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-red-500/30 hover:border-red-400 transition-all duration-500 hover:shadow-2xl">
+                                        <div class="flex items-center gap-3 mb-3">
+                                            <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-pink-500 rounded-xl flex items-center justify-center text-2xl">
+                                                ⛓️
+                                            </div>
+                                            <div>
+                                                <h3 class="text-xl font-bold text-pink-400">Penangkapan Para Pemimpin</h3>
+                                                <p class="text-sm text-gray-400">Oktober–November 1817</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-300 leading-relaxed">Belanda mengepung daerah perlawanan dan menangkap para pemimpin, termasuk para komandan Pattimura.</p>
+                                    </div>
+                                </div>
+
+                            <!-- Event 9 -->
+                            <div class="relative animate-slideIn" style="animation-delay: 0.4s;">
+                                <div class="flex items-center justify-end md:justify-start">
+                                    <div class="w-full md:w-5/12 bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-green-500/30 hover:border-green-400 transition-all duration-500 hover:shadow-2xl">
+                                        <div class="flex items-center gap-3 mb-3">
+                                            <div class="w-12 h-12 bg-gradient-to-br from-grey-500 to-emerald-500 rounded-xl flex items-center justify-center text-2xl">
+                                                ⚰️
+                                            </div>
+                                            <div>
+                                                <h3 class="text-xl font-bold text-grey-400">Eksekusi Pattimura dan Tokoh Lain</h3>
+                                                <p class="text-sm text-gray-400">16 Desember 1817</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-300 leading-relaxed">Pattimura dan pemimpin lain, termasuk Said Perintah, dieksekusi di Benteng Victoria, Ambon. Perang berakhir.</p>
+                                </div>
+
+                                <div class="absolute left-1/2 top-6 transform -translate-x-1/2 w-4 h-4 bg-red-500 rounded-full border-4 border-slate-900 animate-pulse"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- HALAMAN LOKASI BERSEJARAH -->
+        <div id="lokasi bersejarah" class="page-content">
+            <section class="py-12 px-6">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-12 animate-fadeIn">
+                        <h1 class="text-5xl font-bold mb-4">
+                            <span class="bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">
+                               Lokasi Besejarah Perang Maluku
+                            </span>
+                        </h1>
+                        <p class="text-xl text-gray-400">Warisan budaya yang mengukir sejarah</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Lokasi Bersejarah 1 -->
+                        <div class="group bg-white/5 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/10 hover:border-purple-400 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl animate-fadeInUp">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUXMMw-nInFJyBbwp5_U90tA2nbF5P_VjzIg&s" alt="Candi Borobudur" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                            </div>
+                            <div class="p-6">
+                                <div class="inline-block px-3 py-1 bg-purple-500/20 rounded-full text-xs text-purple-300 mb-3">Tahun 1817</div>
+                                <h3 class="text-2xl font-bold mb-2">Pulau Saparua</h3>
+                                <p class="text-gray-400 leading-relaxed mb-4">Pulau utama tempat Pattimura memimpin perlawanan. Banyak pertempuran penting terjadi di sini.</p>
+                                <span class="text-purple-400 font-semibold">Saparua</span>
+                            </div>
+                        </div>
+
+                        <!-- Artefak 2 -->
+                        <div class="group bg-white/5 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/10 hover:border-blue-400 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl animate-fadeInUp" style="animation-delay: 0.1s;">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:best,w_640/v1545135797/WhatsApp_Image_2018-12-18_at_19.08.54_clmmpv.jpg" alt="Candi Prambanan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                            </div>
+                            <div class="p-6">
+                                <div class="inline-block px-3 py-1 bg-blue-500/20 rounded-full text-xs text-blue-300 mb-3">Tahun 1817</div>
+                                <h3 class="text-2xl font-bold mb-2">Benteng Duurstede</h3>
+                                <p class="text-gray-400 leading-relaxed mb-4">Benteng pertahanan Belanda yang sempat direbut oleh pasukan Pattimura. Benteng ini menjadi saksi pergulatan antara pasukan rakyat dan kolonial, serta titik strategis dalam perlawanan.</p>
+                                <span class="text-blue-400 font-semibold">Saparua</span>
+                            </div>
+                        </div>
+
+                        <!-- Artefak 3 -->
+                        <div class="group bg-white/5 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/10 hover:border-green-400 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl animate-fadeInUp" style="animation-delay: 0.2s;">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://i.ytimg.com/vi/CuunKRt3ORI/maxresdefault.jpg" alt="Keris" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                            </div>
+                            <div class="p-6">
+                                <div class="inline-block px-3 py-1 bg-green-500/20 rounded-full text-xs text-green-300 mb-3">Tahun 1817</div>
+                                <h3 class="text-2xl font-bold mb-2">Pulau Haruku</h3>
+                                <p class="text-gray-400 leading-relaxed mb-4">Pulau tetangga Saparua yang menjadi basis dukungan perlawanan rakyat. Berfungsi sebagai tempat pengumpulan pasukan dan persediaan, serta jalur komunikasi penting dalam perang.</p>
+                                <span class="text-green-400 font-semibold">Haruku</span>
+                            </div>
+                        </div>
+
+                        <!-- Artefak 4 -->
+                        <div class="group bg-white/5 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/10 hover:border-amber-400 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl animate-fadeInUp" style="animation-delay: 0.3s;">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=400&h=300&fit=crop" alt="Batik" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                            </div>
+                            <div class="p-6">
+                                <div class="inline-block px-3 py-1 bg-amber-500/20 rounded-full text-xs text-amber-300 mb-3">Tahun 1800–1817</div>
+                                <h3 class="text-2xl font-bold mb-2">Desa Abubu</h3>
+                                <p class="text-gray-400 leading-relaxed mb-4">Tempat lahir Martha Christina Tiahahu, pahlawan wanita muda Maluku. Desa ini juga menjadi saksi aksi heroik rakyat lokal dalam mendukung perlawanan Pattimura.</p>
+                                <span class="text-amber-400 font-semibold">Saparua</span>
+                            </div>
+                        </div>
+
+                        <!-- Artefak 5 -->
+                        <div class="group bg-white/5 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/10 hover:border-pink-400 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl animate-fadeInUp" style="animation-delay: 0.4s;">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7_EVo44PYYFt7dT2_fcH3yxRZo3j4rQEWTw&s" alt="Wayang" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                            </div>
+                            <div class="p-6">
+                                <div class="inline-block px-3 py-1 bg-pink-500/20 rounded-full text-xs text-pink-300 mb-3">Tahun 1817</div>
+                                <h3 class="text-2xl font-bold mb-2">Pulau Ambon</h3>
+                                <p class="text-gray-400 leading-relaxed mb-4">Pusat administrasi Belanda dan lokasi operasi militer besar. Pulau ini menjadi titik koordinasi logistik kolonial, sekaligus pusat percobaan menumpas perlawanan rakyat Maluku.</p>
+                                <span class="text-pink-400 font-semibold">Ambon</span>
+                            </div>
+                        </div>
+
+                        <!-- Artefak 6 -->
+                        <div class="group bg-white/5 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/10 hover:border-cyan-400 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl animate-fadeInUp" style="animation-delay: 0.5s;">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://www.tribun-maluku.com/wp-content/uploads/2025/06/Kayu-Putih.webp" alt="Gamelan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                            </div>
+                            <div class="p-6">
+                                <div class="inline-block px-3 py-1 bg-cyan-500/20 rounded-full text-xs text-cyan-300 mb-3"> Tahun 1817</div>
+                                <h3 class="text-2xl font-bold mb-2">Hutan Kayu Putih</h3>
+                                <p class="text-gray-400 leading-relaxed mb-4">Lokasi rapat rahasia para tokoh perlawanan Maluku. Di sinilah strategi serangan disusun, menunjukkan kecerdikan dan persatuan rakyat dalam menghadapi Belanda.</p>
+                                <span class="text-cyan-400 font-semibold">Saparua</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <script>
+        // Show page function
+        function showPage(pageName) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            const targetPage = document.getElementById(pageName);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Update nav active state
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('onclick').includes(pageName)) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Close mobile menu
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.add('max-h-0', 'opacity-0');
+            mobileMenu.classList.remove('max-h-96', 'opacity-100');
+        }
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            if (mobileMenu.classList.contains('max-h-0')) {
+                mobileMenu.classList.remove('max-h-0', 'opacity-0');
+                mobileMenu.classList.add('max-h-96', 'opacity-100');
+            } else {
+                mobileMenu.classList.add('max-h-0', 'opacity-0');
+                mobileMenu.classList.remove('max-h-96', 'opacity-100');
+            }
+        });
+
+        // Mouse tracking for blobs
+        document.addEventListener('mousemove', (e) => {
+            const blob1 = document.getElementById('blob1');
+            const blob2 = document.getElementById('blob2');
+            const blob3 = document.getElementById('blob3');
+            
+            blob1.style.transform = `translate(${e.clientX / 20}px, ${e.clientY / 20}px)`;
+            blob2.style.transform = `translate(${e.clientX / 30}px, ${e.clientY / 30}px)`;
+            blob3.style.transform = `translate(${e.clientX / 40}px, ${e.clientY / 40}px)`;
+        });
+
+        // Visitor counter animation
+        let count = 0;
+        const target = 45678;
+        const visitorElement = document.getElementById('visitorCount');
+        const duration = 2000;
+        const increment = target / (duration / 50);
+
+        const counter = setInterval(() => {
+            count += increment;
+            if (count >= target) {
+                count = target;
+                clearInterval(counter);
+            }
+            visitorElement.textContent = Math.floor(count).toLocaleString();
+        }, 50);
+    </script>
+</body>
+</html>
